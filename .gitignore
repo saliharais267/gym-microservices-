@@ -17,3 +17,5 @@ pom.xml.backup
 Thumbs.db
 .env
 *.env
+target/
+target/
