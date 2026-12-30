@@ -11,7 +11,7 @@ Gym management system built with a microservices architecture using **Java 21**,
 | :--- | :---: | :--- | :--- |
 | `eureka-server` | `8761` | Service Registry | http://localhost:8761 |
 | `client-service` | `8081` | Clients Management | http://localhost:8081/clients |
-| `subscription-service` | `8082` | Subscriptions Management | http://localhost:8082/subscriptions |
+| `subscription-service` | `8082` | Subscriptions Management (Simple MVP) | http://localhost:8082/subscriptions |
 | `coach-service` | `8083` | Coaches & Sessions | http://localhost:8083/coaches |
 | `api-gateway` | `8080` | Unified Entry Point | http://localhost:8080 |
 
@@ -20,7 +20,7 @@ Gym management system built with a microservices architecture using **Java 21**,
 | Member | GitHub | Assigned Services |
 | :--- | :--- | :--- |
 | **Saliha** | `saliharais267` | `eureka-server`, `client-service`, Repo coordination |
-| **Rima** | `siaghirima` | `subscription-service`, Integration with `client-service` |
+| **Rima** | `siaghirima` | `subscription-service` (Simple MVP) |
 | **Chourouk** | `Chourouk` | `coach-service`, `api-gateway` |
 
 ## How to Run
