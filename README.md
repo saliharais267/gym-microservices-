@@ -1,30 +1,30 @@
 # Gym Management System (Microservices)
 
-نظام إدارة قاعة رياضية مبني بمعمارية الخدمات المصغرة (Java 21، Spring Boot 4.x، Maven، Eureka).
+Gym management system built with a microservices architecture using **Java 21**, **Spring Boot 4.x**, **Maven**, and **Eureka**.
 
-- **المستودع الرسمي:** https://github.com/saliharais267/gym-microservices-.git
-- **دعوات الفريق على GitHub:** https://github.com/saliharais267/gym-microservices-/invitations
+- **Repository:** https://github.com/saliharais267/gym-microservices-.git
+- **Team Invitations:** https://github.com/saliharais267/gym-microservices-/invitations
 
-## الخدمات والمنافذ والروابط
-- **Eureka Server (المنفذ 8761):** http://localhost:8761
-- **Client Service (المنفذ 8081):**
-  - كل المنخرطين: http://localhost:8081/clients
-  - منخرط بالمعرف: http://localhost:8081/clients/{id}
-- **Subscription Service (المنفذ 8082):**
-  - كل الاشتراكات: http://localhost:8082/subscriptions
-  - اشتراكات منخرط: http://localhost:8082/subscriptions/client/{clientId}
-- **Coach Service (المنفذ 8083):**
-  - كل المدربين/الحصص: http://localhost:8083/coaches
-  - مدرب/حصة بالمعرف: http://localhost:8083/coaches/{id}
-- **API Gateway (المنفذ 8080):**
-  - عبر البوابة: http://localhost:8080/clients ، http://localhost:8080/subscriptions ، http://localhost:8080/coaches
+## Services & Ports
 
-## توزيع الأدوار
-- **Saliha:** `eureka-server` و `client-service` وتنسيق المستودع.
-- **Rima (`siaghirima`):** `subscription-service` والربط مع `client-service`.
-- **Chourouk (`Chourouk`):** `coach-service` و `api-gateway`.
+| Service | Port | Responsibility | Main Endpoint |
+| :--- | :---: | :--- | :--- |
+| `eureka-server` | `8761` | Service Registry | http://localhost:8761 |
+| `client-service` | `8081` | Clients Management | http://localhost:8081/clients |
+| `subscription-service` | `8082` | Subscriptions Management | http://localhost:8082/subscriptions |
+| `coach-service` | `8083` | Coaches & Sessions | http://localhost:8083/coaches |
+| `api-gateway` | `8080` | Unified Entry Point | http://localhost:8080 |
 
-## ترتيب التشغيل
-1. تشغيل `eureka-server` والتأكد من لوحة التحكم على http://localhost:8761
-2. تشغيل `client-service`، `subscription-service`، و `coach-service`
-3. تشغيل `api-gateway` والتأكد أن كل الخدمات بحالة `UP`
+## Team Roles
+
+| Member | GitHub | Assigned Services |
+| :--- | :--- | :--- |
+| **Saliha** | `saliharais267` | `eureka-server`, `client-service`, Repo coordination |
+| **Rima** | `siaghirima` | `subscription-service`, Integration with `client-service` |
+| **Chourouk** | `Chourouk` | `coach-service`, `api-gateway` |
+
+## How to Run
+
+1. Start `eureka-server` and verify the dashboard at http://localhost:8761
+2. Start `client-service`, `subscription-service`, and `coach-service`
+3. Start `api-gateway` and confirm all services show status `UP`
