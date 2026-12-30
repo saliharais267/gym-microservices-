@@ -2,6 +2,7 @@ package com.gym.client_service;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,18 +15,11 @@ public class ClientController {
     private final List<Client> clients = new ArrayList<>();
     private final AtomicLong idGenerator = new AtomicLong(1);
 
-    public ClientController() {
-        // منخرط تجريبي واحد باش كي تفتحي المتصفح تشوفي بيانات مباشرة
-        clients.add(new Client(idGenerator.getAndIncrement(), "Saliha Rais", "0550000000", "saliha@gym.dz", true));
-    }
-
-    // 1. عرض كل المنخرطين
     @GetMapping
-    public List<Client> getAllClients() {
-        return clients;
+    public ResponseEntity<List<Client>> getAllClients() {
+        return ResponseEntity.ok(clients);
     }
 
-    // 2. عرض منخرط واحد بالرقم التعريفي (هذا اللي راح تستعمله ريما!)
     @GetMapping("/{id}")
     public ResponseEntity<Client> getClientById(@PathVariable Long id) {
         return clients.stream()
@@ -35,7 +29,6 @@ public class ClientController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 3. إضافة منخرط جديد
     @PostMapping
     public ResponseEntity<Client> createClient(@RequestBody Client client) {
         client.setId(idGenerator.getAndIncrement());
@@ -44,7 +37,6 @@ public class ClientController {
         return ResponseEntity.ok(client);
     }
 
-    // 4. حذف منخرط
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteClient(@PathVariable Long id) {
         boolean removed = clients.removeIf(c -> c.getId().equals(id));
@@ -52,5 +44,18 @@ public class ClientController {
             return ResponseEntity.ok("تم حذف المنخرط بنجاح.");
         }
         return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/{id}/subscriptions")
+    public ResponseEntity<String> getClientSubscriptions(@PathVariable Long id) {
+        try {
+            RestTemplate restTemplate = new RestTemplate();
+            String url = "http://localhost:8082/subscriptions";
+            String response = restTemplate.getForObject(url, String.class);
+            return ResponseEntity.ok(response);
+        } catch (Exception ex) {
+            return ResponseEntity.status(502)
+                    .body("تعذر الوصول إلى subscription-service: " + ex.getMessage());
+        }
     }
 }
